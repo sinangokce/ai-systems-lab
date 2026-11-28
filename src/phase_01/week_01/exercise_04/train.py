@@ -1,10 +1,11 @@
 # train.py
 
 import torch
-from load_dataset import Dataset
-from loss import calc_loss_batch
-from model import BigramModel
-from tokenizer import CharacterTokenizer
+
+from .load_dataset import Dataset
+from .loss import calc_loss_batch
+from .model import BigramModel
+from .tokenizer import CharacterTokenizer
 
 file_path = "src/data/the-verdict.txt"
 batch_size = 8
