@@ -53,13 +53,13 @@ def test_dataset_loader(batch_size, seq_length, stride, device):
     number_of_batches = num_samples // batch_size
 
     if seq_length >= len(token_ids):
-        with pytest.raises(AssertionError):
+        with pytest.raises(ValueError):
             train_inputs, train_targets = dataset.get_batched_inputs_targets(
                 token_ids, batch_size, seq_length, stride, device
             )
     else:
         if num_samples < batch_size:
-            with pytest.raises(AssertionError):
+            with pytest.raises(ValueError):
                 train_inputs, train_targets = dataset.get_batched_inputs_targets(
                     token_ids, batch_size, seq_length, stride, device
                 )

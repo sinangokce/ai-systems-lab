@@ -25,10 +25,6 @@ class TokenPositionEmbedding(torch.nn.Module):
         # Context boundary must be respected
         if seq_length > self.context_length:
             raise ValueError
-        # assert seq_length <= self.context_length, (
-        #     f"Number of tokens ({seq_length}) can't exceed embedding layer's "
-        #     f"context_length ({self.context_length})"
-        # )
 
         # token_embeddings.shape == (B, seq_length, embedding_dim)
         token_embeddings = self.token_embedder(token_ids)

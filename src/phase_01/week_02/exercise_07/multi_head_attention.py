@@ -7,7 +7,8 @@ class MultiHeadSelfAttention(torch.nn.Module):
     def __init__(self, d_model: int, num_heads: int) -> None:
         super().__init__()
 
-        assert d_model % num_heads == 0
+        if d_model % num_heads != 0:
+            raise ValueError
 
         self.d_model = d_model
         self.num_heads = num_heads

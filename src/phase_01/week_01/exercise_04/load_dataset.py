@@ -19,18 +19,20 @@ class Dataset:
         all_inputs = []
         all_targets = []
 
-        assert len(token_ids) > seq_length, (
-            f"token_ids length ({len(token_ids)}) must be greater than "
-            f"seq_length ({seq_length}) "
-            "to create at least one input-target pair."
-        )
+        if len(token_ids) <= seq_length:
+            raise ValueError(
+                f"token_ids length ({len(token_ids)}) must be greater than "
+                f"seq_length ({seq_length}) "
+                "to create at least one input-target pair."
+            )
 
         num_samples = (len(token_ids) - seq_length - 1) // stride + 1
-        assert num_samples >= batch_size, (
-            "Not enough samples (len(token_ids) - seq_length - 1) // stride + 1 to form"
-            f" a batch of size {batch_size}. "
-            "Reduce batch_size or provide a longer token_ids sequence."
-        )
+        if num_samples < batch_size:
+            raise ValueError(
+                "Not enough samples (len(token_ids) - seq_length - 1) // stride + 1 to form"
+                f" a batch of size {batch_size}. "
+                "Reduce batch_size or provide a longer token_ids sequence."
+            )
 
         for i in range(0, len(token_ids) - seq_length, stride):
             all_inputs.append(token_ids[i : i + seq_length])
