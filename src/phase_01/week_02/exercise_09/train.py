@@ -6,10 +6,11 @@ import torch
 
 from src.phase_01.week_01.exercise_04.load_dataset import Dataset
 from src.phase_01.week_01.exercise_04.tokenizer import CharacterTokenizer
-from src.phase_01.week_02.exercise_09 import config
-from src.phase_01.week_02.exercise_09.generate import generate
-from src.phase_01.week_02.exercise_09.loss import calc_loss_batch
-from src.phase_01.week_02.exercise_09.model import GPTModule
+
+from . import config
+from .generate import generate
+from .loss import calc_loss_batch
+from .model import GPTModule
 
 
 def train_single_batch(device):
