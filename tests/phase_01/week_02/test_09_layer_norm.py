@@ -26,6 +26,7 @@ def test_layer_norm(device):
     # Var ~ 1 for each token's representation
     input_variance = x.var(dim=-1, unbiased=False)
     # Var((X-b)/a) = Var(X) / a^2
+    # where b = mean(X) and a = sqrt(Var(X) + eps)
     expected_variance = input_variance / (input_variance + layer_norm.eps)
     torch.testing.assert_close(output.var(dim=-1, unbiased=False), expected_variance)
 
