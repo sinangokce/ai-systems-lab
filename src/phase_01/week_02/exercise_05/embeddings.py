@@ -18,13 +18,18 @@ class TokenPositionEmbedding(torch.nn.Module):
             self.context_length, self.embedding_dim
         )
 
-    def forward(self, token_ids: torch.Tensor) -> torch.Tensor:
+    def forward(
+        self, token_ids: torch.Tensor, position_offset: int = 0
+    ) -> torch.Tensor:
         # token_ids.shape == (B, T)
+
+        if position_offset < 0:
+            raise ValueError("Position offset must be non-negative.")
 
         _, seq_length = token_ids.shape
         # Context boundary must be respected
-        if seq_length > self.context_length:
-            raise ValueError
+        if seq_length + position_offset > self.context_length:
+            raise ValueError("Context length exceeded.")
 
         # token_embeddings.shape == (B, seq_length, embedding_dim)
         token_embeddings = self.token_embedder(token_ids)
@@ -33,7 +38,9 @@ class TokenPositionEmbedding(torch.nn.Module):
         # It's more robust when you first initialize the model on CPU or GPU and
         # you decide to move it to GPU or CPU.
         # With device=token_ids.device, it derives the device from the input
-        position_indices = torch.arange(seq_length, device=token_ids.device)
+        position_indices = torch.arange(
+            position_offset, position_offset + seq_length, device=token_ids.device
+        )
         # position_embeddings.shape == (seq_length, embedding_dim)
         position_embeddings = self.position_embedder(position_indices)
 

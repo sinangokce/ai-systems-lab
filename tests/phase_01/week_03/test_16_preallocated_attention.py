@@ -56,6 +56,7 @@ def test_cached_attention(device, prefill_len):
         assert current_cache_len - prev_cache_len == 1
 
         # Storage addresses remain unchanged
+        # # Underlying memory remains the same throughout get() and append() methods!
         assert cache.K_storage.data_ptr() == k_ptr
         assert cache.V_storage.data_ptr() == v_ptr
 
