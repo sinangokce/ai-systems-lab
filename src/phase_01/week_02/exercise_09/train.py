@@ -182,7 +182,7 @@ if __name__ == "__main__":
         model,
         prompt_ids,
         max_new_tokens=500,
-        context_length=model_config.CONTEXT_LENGTH,
+        config=config,
     )
 
     generated_text = tokenizer.decode(generated_ids[0].tolist())

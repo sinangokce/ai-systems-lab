@@ -7,7 +7,7 @@ def generate(
     model: torch.nn.Module,
     input_ids: torch.Tensor,
     max_new_tokens: int,
-    context_length: int,
+    config,
 ) -> torch.Tensor:
     """
     Autoregressively generate tokens using greedy decoding.
@@ -22,6 +22,7 @@ def generate(
         Token IDs of shape (B, T + max_new_tokens)
     """
     model.eval()
+    context_length = config.CONTEXT_LENGTH
 
     with torch.no_grad():
         for _ in range(max_new_tokens):

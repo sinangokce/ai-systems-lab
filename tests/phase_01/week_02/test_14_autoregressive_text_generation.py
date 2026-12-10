@@ -26,7 +26,7 @@ def test_txt_generation(device):
 
     input_ids = torch.randint(high=V, size=(B, T), device=device)
     model = GPTModule(config).to(device)
-    output = generate(model, input_ids, max_new_tokens, CONTEXT_LENGTH)
+    output = generate(model, input_ids, max_new_tokens, config)
 
     assert output.shape == torch.Size([B, T + max_new_tokens])
     assert (output[:, -max_new_tokens:] >= 0).all() and (
