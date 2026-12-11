@@ -14,4 +14,5 @@ uv run python -m src.phase_01.week_02.exercise_09.train
 # Benchmark cached and uncached GPT
 uv run python -m src.phase_01.week_03.exercise_10.benchmark_generation 
 uv run python -m src.phase_01.week_03.exercise_10.benchmark_ttft_tpot
+uv run python -m src.phase_01.week_03.exercise_10.benchmark_memory
 ```
