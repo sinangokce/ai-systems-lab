@@ -209,7 +209,7 @@ scenarios = {
 }
 KV_cache_alloc_mems = []
 peak_alloc_mems_cached = []
-for scenario, values in list(scenarios.items()):
+for _, values in list(scenarios.items()):
     B, T = values
     input_ids = torch.randint(high=256, size=(B, T), device=device)  # Consumes GPU mem
 
