@@ -17,4 +17,7 @@ uv run python -m src.phase_01.week_03.exercise_10.benchmark_ttft_tpot
 uv run python -m src.phase_01.week_03.exercise_10.benchmark_memory
 uv run python -m src.phase_01.week_03.exercise_10.benchmark_cache
 uv run python -m src.phase_01.week_03.exercise_10.benchmark_profiler
+
+# Inspect GPU Properties
+uv run python -m src.phase_01.week_04.exercise_11.gpu_properties
 ```
